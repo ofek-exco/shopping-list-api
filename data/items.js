@@ -22,18 +22,19 @@ function getAllItems() {
 }
 
 /**
- * Search grocery items by name (case-insensitive partial match)
+ * Search grocery items by name (case-insensitive partial match).
+ * Returns all items when no search term is provided.
  * @param {string} searchTerm - The search term to match against item names
- * @returns {Array} Array of items whose names contain the search term
+ * @returns {Array} Array of items whose names contain the search term, or all items if no term provided
  */
 function searchItemsByName(searchTerm) {
   if (!searchTerm || typeof searchTerm !== 'string') {
-    return [];
+    return [...groceryItems];
   }
 
   const normalizedTerm = searchTerm.trim().toLowerCase();
   if (normalizedTerm === '') {
-    return [];
+    return [...groceryItems];
   }
 
   return groceryItems.filter(item =>
