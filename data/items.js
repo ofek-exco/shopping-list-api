@@ -22,6 +22,26 @@ function getAllItems() {
 }
 
 /**
+ * Search grocery items by name (case-insensitive partial match)
+ * @param {string} searchTerm - The search term to match against item names
+ * @returns {Array} Array of items whose names contain the search term
+ */
+function searchItemsByName(searchTerm) {
+  if (!searchTerm || typeof searchTerm !== 'string') {
+    return [];
+  }
+
+  const normalizedTerm = searchTerm.trim().toLowerCase();
+  if (normalizedTerm === '') {
+    return [];
+  }
+
+  return groceryItems.filter(item =>
+    item.name.toLowerCase().includes(normalizedTerm)
+  );
+}
+
+/**
  * Get a grocery item by ID
  * @param {number} id - The ID of the item to retrieve
  * @returns {Object|null} The item if found, null otherwise
@@ -102,6 +122,7 @@ function deleteItem(id) {
 module.exports = {
   getAllItems,
   getItemById,
+  searchItemsByName,
   findItemIndex,
   createItem,
   updateItem,

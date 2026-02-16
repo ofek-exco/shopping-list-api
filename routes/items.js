@@ -3,6 +3,7 @@ const router = express.Router();
 const {
   getAllItems,
   getItemById,
+  searchItemsByName,
   createItem,
   updateItem,
   deleteItem
@@ -55,6 +56,16 @@ function validatePrice(price) {
  */
 router.get('/', (req, res) => {
   const items = getAllItems();
+  res.json({ items });
+});
+
+/**
+ * GET /api/items/search?q=<searchTerm>
+ * Search grocery items by name (case-insensitive partial match)
+ */
+router.get('/search', (req, res) => {
+  const searchTerm = req.query.q || '';
+  const items = searchItemsByName(searchTerm);
   res.json({ items });
 });
 
