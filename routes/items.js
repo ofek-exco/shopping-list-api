@@ -60,7 +60,6 @@ router.get('/', (req, res) => {
 });
 
 /**
- * GET /api/items/search?q=<searchTerm>
  * Search grocery items by name (case-insensitive partial match)
  */
 router.get('/search', (req, res) => {
